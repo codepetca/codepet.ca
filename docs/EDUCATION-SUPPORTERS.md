@@ -23,8 +23,8 @@ Output stays in `~/.codex/private/codepet.ca/education-supporters/live/` (or
 
 - `support-<timestamp>.json`: payment and consent evidence snapshot, including
   supporters who did not choose updates. This is not an impact mailing list.
-- `updates-eligible.csv`: unique emails with the current consent disclosure and
-  no suppression. Only this list is a candidate for optional impact updates.
+- `updates-eligible.csv`: unique emails with a verified opt-in and no suppression.
+  Only this list is a candidate for optional impact updates.
 - `suppression.json`: withdrawals, retained across exports.
 - `send-log.csv`: manually record sent time, recipient, template version,
   consent Session ID and operator reference to prevent duplicate messages.
@@ -91,8 +91,13 @@ identifying Codepet Inc., its mailing/contact details and withdrawal route. The
 client must submit the current disclosure version to opt in. Stripe records the
 choice, exact text/contact/version, source and attempt ID in Session metadata.
 The Session creation timestamp is labelled as such; it is not the exact checkbox
-click, payment completion or renewed-consent time. Earlier v1 records lacking the
-current contact disclosure are held out of the automatic eligibility calculation.
+click, payment completion or renewed-consent time.
+
+On December 23, 2026, v3 replaced the mailing address in the checkout disclosure.
+New opt-ins require v3. The exporter checks earlier v2 opt-ins against the exact
+wording and contact details shown at the time. It excludes v1, mismatched
+disclosures and suppressed addresses. Use the current mailing address in new
+messages, regardless of when the supporter opted in.
 
 Keep exports on the owner's Mac and in its existing protected backup only. Avoid
 unnecessary copies; retain consent/send/suppression evidence while relying on it

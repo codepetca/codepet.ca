@@ -28,7 +28,26 @@ test("records retain checkout identity, exact consent evidence, and accurately l
   assert.equal(supportRecord({ ...session, customer_details: { email: null }, customer: { email: "changed@example.com" } }, "live").consent_verified, false);
 });
 
-test("legacy, missing, forged or unchecked consent is held out of the optional updates list", () => {
+test("previous opt-ins retain the exact v2 disclosure and remain subject to suppression", () => {
+  const v2 = {
+    updates_consent_version: "2026-10-25-v2",
+    updates_consent_text: "Email me occasional Zero and impact updates.",
+    updates_consent_contact: "Codepet Education / Codepet Inc. · Suite 1016, 3175 Highway 7 E, Unit 200, Markham, ON L3R 0T9, Canada · info@codepet.ca. Withdraw updates consent anytime by emailing info@codepet.ca.",
+  };
+  const recordFor = patch => supportRecord({ ...session, metadata: { ...session.metadata, ...patch } }, "live");
+  const previous = recordFor(v2);
+  assert.equal(previous.consent_contact, v2.updates_consent_contact);
+  assert.deepEqual(eligibleContacts([previous], [], "live"), [previous]);
+  assert.deepEqual(eligibleContacts([previous], [{ email: previous.email }], "live"), []);
+  for (const patch of [
+    { updates_consent_contact: UPDATES_CONTACT_TEXT },
+    { updates_consent_version: UPDATES_CONSENT_VERSION },
+    { updates_consent_text: "different" }, { updates_consent: "false" },
+    { updates_consent_source: "/elsewhere" },
+  ]) assert.equal(recordFor({ ...v2, ...patch }).consent_verified, false);
+});
+
+test("v1, missing, forged or unchecked consent is held out of the optional updates list", () => {
   for (const patch of [{ updates_consent: "false" }, { updates_consent_version: "2026-10-25-v1" }, { updates_consent_version: "" }, { updates_consent_text: "different" }, { updates_consent_contact: "" }, { updates_consent_source: "/elsewhere" }]) {
     const record = supportRecord({ ...session, metadata: { ...session.metadata, ...patch } }, "live");
     assert.equal(record.consent_verified, false);
