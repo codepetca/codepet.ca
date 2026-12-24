@@ -1,5 +1,5 @@
 Subject: Zero update: {{specific_learning_improvement}}
-Template: education-impact-v1 — opted-in recipients only; replace every placeholder before sending.
+Template: education-impact-v2 — opted-in recipients only; replace every placeholder before sending.
 
 Hi {{name_or_there}},
 
@@ -13,8 +13,9 @@ Your support helps make this work possible. Thank you.
 
 Stewart
 Codepet Education / Codepet Inc.
-Suite 1016, 3175 Highway 7 E, Unit 200
-Markham, ON L3R 0T9, Canada
+570 Hood Rd
+Unit 14 #4045
+Markham, ON L3R 4G7, Canada
 info@codepet.ca
 
 You’re receiving this because you chose Zero and impact updates when contributing. Reply “unsubscribe” to stop optional Codepet Education updates.

@@ -59,6 +59,8 @@ test("consent evidence is explicit, server-controlled, propagated, and stable fo
       const support = validateSupportRequest({ ...input, frequency, updatesConsent });
       const params = checkoutParameters(support, config);
       assert.equal(params.metadata.updates_consent, String(updatesConsent));
+      assert.equal(params.metadata.updates_consent_version, "2026-12-23-v3");
+      assert.ok(params.metadata.updates_consent_contact.includes("570 Hood Rd, Unit 14 #4045, Markham, ON L3R 4G7, Canada"));
       assert.equal(params.metadata.updates_consent_text, UPDATES_CONSENT_TEXT);
       assert.equal(params.metadata.updates_consent_contact, UPDATES_CONTACT_TEXT);
       assert.equal(params.metadata.updates_consent_source, "/education#support");
@@ -71,7 +73,7 @@ test("consent evidence is explicit, server-controlled, propagated, and stable fo
 });
 
 test("opt-in requires the current disclosure version while an older unchecked form can still contribute", () => {
-  for (const consentVersion of [undefined, "2026-10-25-v1", "forged"]) {
+  for (const consentVersion of [undefined, "2026-10-25-v1", "2026-10-25-v2", "forged"]) {
     assert.throws(() => validateSupportRequest({ ...input, updatesConsent: true, consentVersion }), /Refresh/);
     assert.equal(validateSupportRequest({ ...input, updatesConsent: false, consentVersion }).updatesConsent, false);
   }
